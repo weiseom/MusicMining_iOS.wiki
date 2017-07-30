@@ -35,5 +35,69 @@ Adobe의 HTTP Dynamic Streaming과 Microsoft의 Smooth Streaming도 HTTP를 이�
 <img src="https://user-images.githubusercontent.com/11355455/28750810-889f32bc-7530-11e7-9f25-0397bce7e6f1.jpeg" alt="alt text" width="360" height="480">
 
 
+*** 
 
+## apple developer guide
+apple hls 개요      
+https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/StreamingMediaGuide/DeployingHTTPLiveStreaming/DeployingHTTPLiveStreaming.html#//apple_ref/doc/uid/TP40008332-CH2-DontLinkElementID_29 
+2017 WWDC doc    
+https://developer.apple.com/streaming/HLS-WWDC-2017-Preliminary-Spec.pdf
+streaming ex    
+https://developer.apple.com/streaming/examples/
+safari for ios    
+https://developer.jwplayer.com/articles/html5-report/adaptive-streaming/hls.html
+
+### playing m4u8 on ios
+- UIWebView
+- MPMoviePlayerController
+- AVPlayerItem
+
+1. WebView : https://stackoverflow.com/questions/8291691/implementation-of-http-live-streaming-in-ios
+```
+<html>
+<head>
+    <title>HTTP Live Streaming Example</title>
+</head>
+<body>
+    <video
+        src="http://devimages.apple.com/iphone/samples/bipbop/bipbopall.m3u8"
+        height="300" width="400"
+    >
+    </video>
+</body>
+</html>
+```
+
+2. Player_swift : 
+https://stackoverflow.com/questions/8291691/implementation-of-http-live-streaming-in-ios
+MPMoviePlayerController is deprecated in iOS 9, but you can use AVPlayerViewController instead
+
+```
+import UIKit
+import MediaPlayer
+
+class ViewController: UIViewController {
+
+     var streamPlayer : MPMoviePlayerController =  MPMoviePlayerController(contentURL: NSURL(string:"http://qthttp.apple.com.edgesuite.net/1010qwoeiuryfg/sl.m3u8"))
+
+     //Let's play
+     override func viewDidLoad() {
+         super.viewDidLoad()
+         // Do any additional setup after loading the view, typically from a nib.
+         streamPlayer.view.frame = self.view.bounds
+         self.view.addSubview(streamPlayer.view)
+
+         streamPlayer.fullscreen = true
+         // Play the movie!
+         streamPlayer.play()
+    }
+
+}
+```
+참고 : https://gist.github.com/chrislavender/cad26500c9655627544f
+
+
+### 참고 이슈
+- m3u8 파일을 AVPlayer(<-MPMoviePlayer)로 재생하는데 보안상의 이유로 문제가 있음
+- info.plist 도메인 만지라는 의견 있음  
 
