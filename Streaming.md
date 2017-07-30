@@ -29,15 +29,18 @@ Adobe의 HTTP Dynamic Streaming과 Microsoft의 Smooth Streaming도 HTTP를 이�
 이 외에도 MPEG과 3GPP에서 동시에 규격을 정의하고 있는 Dynamic Adaptive Streaming over HTTP (DASH)도 있다.
 
 
-***
-
+### 참고 
 - payload
 <img src="https://user-images.githubusercontent.com/11355455/28750810-889f32bc-7530-11e7-9f25-0397bce7e6f1.jpeg" alt="alt text" width="360" height="480">
 
 
-*** 
 
-## apple developer guide
+    
+*** 
+    
+
+
+# HLS apple developer guide
 apple hls 개요      
 https://developer.apple.com/library/content/documentation/NetworkingInternet/Conceptual/StreamingMediaGuide/DeployingHTTPLiveStreaming/DeployingHTTPLiveStreaming.html#//apple_ref/doc/uid/TP40008332-CH2-DontLinkElementID_29 
 2017 WWDC doc    
